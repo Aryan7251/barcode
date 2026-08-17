@@ -1,0 +1,22 @@
+{
+  "id": "rec-1786997513031",
+  "receiptNumber": "RCP-TEST101",
+  "createdAt": "2026-08-17T20:11:53.031Z",
+  "items": [
+    {
+      "name": "Coca-Cola",
+      "price": 1.99,
+      "quantity": 1,
+      "taxRate": 5
+    }
+  ],
+  "subtotal": 1.99,
+  "taxTotal": 0.1,
+  "discountTotal": 0,
+  "grandTotal": 2.09,
+  "paymentMethod": "Cashless / Instant",
+  "cashierName": "Scanner #01",
+  "scanMode": "Instant Scan",
+  "telegramStatus": "PENDING",
+  "primaryBarcode": ""
+}

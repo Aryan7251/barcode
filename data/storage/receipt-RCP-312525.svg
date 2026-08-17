@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="300" height="314" viewBox="0 0 300 314" xmlns="http://www.w3.org/2000/svg">
+  <rect width="300" height="314" rx="14" fill="#FFFFFF" stroke="#FFE2D8" stroke-width="2"/>
+  <rect width="300" height="8" rx="4" fill="#F59275"/>
+  <text x="150" y="36" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800" fill="#2D2522" text-anchor="middle">SHOPPING SMART</text>
+  <text x="150" y="52" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#E06E4E" text-anchor="middle">RECEIPT • RCP-312525</text>
+  <text x="150" y="68" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#8C7E79" text-anchor="middle">18 Aug 2026 • 02:00 AM</text>
+  <line x1="20" y1="82" x2="280" y2="82" stroke="#FFE2D8" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <text x="20" y="98" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="#8C7E79">ITEM</text>
+  <text x="280" y="98" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" fill="#8C7E79" text-anchor="end">PRICE</text>
+  <line x1="20" y1="108" x2="280" y2="108" stroke="#FFE2D8" stroke-width="1"/>
+  
+      <text x="20" y="140" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#2D2522">Product #456047</text>
+      <text x="20" y="154" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="#8C7E79">x1 @ ₹4.99</text>
+      <text x="280" y="148" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#2D2522" text-anchor="end">₹4.99</text>
+    
+  <line x1="20" y1="184" x2="280" y2="184" stroke="#FFE2D8" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <rect x="20" y="194" width="260" height="42" rx="8" fill="#FFF1EC"/>
+  <text x="35" y="220" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#5C4F4A">TOTAL</text>
+  <text x="265" y="220" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800" fill="#E06E4E" text-anchor="end">₹5.24</text>
+  <text x="150" y="259" font-family="monospace" font-size="11" font-weight="700" fill="#2D2522" text-anchor="middle">||| | ||||| || |||| || |||</text>
+  <text x="150" y="274" font-family="monospace" font-size="9" fill="#8C7E79" text-anchor="middle">4718006456047</text>
+  <text x="150" y="294" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="#8C7E79" text-anchor="middle">Thank you for shopping with us! 😊</text>
+</svg>

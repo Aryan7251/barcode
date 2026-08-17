@@ -1,0 +1,702 @@
+[
+  {
+    "id": "rec-1787007752942",
+    "receiptNumber": "#SS934165",
+    "createdAt": "2026-08-17T23:02:32.942Z",
+    "items": [
+      {
+        "id": "prod-gen-1786998877086",
+        "barcode": "198701366577",
+        "name": "Product #366577",
+        "variant": "Auto-detected Product",
+        "price": 4.99,
+        "quantity": 1,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0,
+    "discountTotal": 0,
+    "grandTotal": 4.99,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Scanner POS",
+    "scanMode": "Instant Scan",
+    "telegramStatus": "PENDING",
+    "primaryBarcode": "198701366577"
+  },
+  {
+    "id": "rec-1787007737897",
+    "receiptNumber": "#SS639506",
+    "createdAt": "2026-08-17T23:02:17.897Z",
+    "items": [
+      {
+        "id": "prod-gen-1786998877086",
+        "barcode": "198701366577",
+        "name": "Product #366577",
+        "variant": "Auto-detected Product",
+        "price": 4.99,
+        "quantity": 1,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0,
+    "discountTotal": 0,
+    "grandTotal": 4.99,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Scanner POS",
+    "scanMode": "Instant Scan",
+    "telegramStatus": "PENDING",
+    "primaryBarcode": "198701366577"
+  },
+  {
+    "id": "rec-1787007663549",
+    "receiptNumber": "#SS274460",
+    "createdAt": "2026-08-17T23:01:03.549Z",
+    "items": [
+      {
+        "id": "prod-gen-1786998877086",
+        "barcode": "198701366577",
+        "name": "Product #366577",
+        "variant": "Auto-detected Product",
+        "price": 4.99,
+        "quantity": 1,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0,
+    "discountTotal": 0,
+    "grandTotal": 4.99,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Scanner POS",
+    "scanMode": "Instant Scan",
+    "telegramStatus": "PENDING",
+    "primaryBarcode": "198701366577"
+  },
+  {
+    "id": "rec-1787007281925",
+    "receiptNumber": "#SS377399",
+    "createdAt": "2026-08-17T22:54:41.925Z",
+    "items": [
+      {
+        "id": "prod-gen-1786998877086",
+        "barcode": "198701366577",
+        "name": "Product #366577",
+        "variant": "Auto-detected Product",
+        "price": 4.99,
+        "quantity": 1,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0,
+    "discountTotal": 0,
+    "grandTotal": 4.99,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Scanner POS",
+    "scanMode": "Instant Scan",
+    "primaryBarcode": "198701366577",
+    "telegramStatus": "PENDING",
+    "storageSavedAt": "2026-08-17T22:54:48.858Z",
+    "storageAccessGranted": true
+  },
+  {
+    "id": "rec-test-storage",
+    "receiptNumber": "#SS999888",
+    "grandTotal": 50,
+    "items": [
+      {
+        "name": "Paper Boat Peach Ice Tea",
+        "price": 50,
+        "quantity": 1
+      }
+    ],
+    "storageSavedAt": "2026-08-17T22:52:11.936Z",
+    "storageAccessGranted": true
+  },
+  {
+    "id": "rec-1787006781688",
+    "receiptNumber": "#SS151676",
+    "createdAt": "2026-08-17T22:46:21.688Z",
+    "items": [
+      {
+        "id": "prod-gen-1786999099708",
+        "barcode": "4718006456047",
+        "name": "Product #456047",
+        "variant": "Auto-detected Product",
+        "price": 4.99,
+        "quantity": 1,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0,
+    "discountTotal": 0,
+    "grandTotal": 4.99,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Scanner POS",
+    "scanMode": "Instant Scan",
+    "telegramStatus": "PENDING",
+    "primaryBarcode": "4718006456047"
+  },
+  {
+    "id": "rec-1787005473869",
+    "receiptNumber": "#SS913959",
+    "createdAt": "2026-08-17T22:24:33.869Z",
+    "items": [
+      {
+        "id": "prod-gen-1786998877086",
+        "barcode": "198701366577",
+        "name": "Product #366577",
+        "variant": "Auto-detected Product",
+        "price": 4.99,
+        "quantity": 1,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0,
+    "discountTotal": 0,
+    "grandTotal": 4.99,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Scanner POS",
+    "scanMode": "Instant Scan",
+    "telegramStatus": "PENDING",
+    "primaryBarcode": "198701366577"
+  },
+  {
+    "id": "rec-1787004885201",
+    "receiptNumber": "#SS498879",
+    "createdAt": "2026-08-17T22:14:45.201Z",
+    "items": [
+      {
+        "id": "prod-gen-1786998877086",
+        "barcode": "198701366577",
+        "name": "Product #366577",
+        "variant": "Auto-detected Product",
+        "price": 4.99,
+        "quantity": 1,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0,
+    "discountTotal": 0,
+    "grandTotal": 4.99,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Scanner POS",
+    "scanMode": "Instant Scan",
+    "telegramStatus": "PENDING",
+    "primaryBarcode": "198701366577"
+  },
+  {
+    "id": "rec-1787004208992",
+    "receiptNumber": "#SS529176",
+    "createdAt": "2026-08-17T22:03:28.992Z",
+    "items": [
+      {
+        "id": "prod-gen-1786998877086",
+        "barcode": "198701366577",
+        "name": "Product #366577",
+        "variant": "Auto-detected Product",
+        "price": 4.99,
+        "quantity": 1,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0,
+    "discountTotal": 0,
+    "grandTotal": 4.99,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Scanner POS",
+    "scanMode": "Instant Scan",
+    "primaryBarcode": "198701366577",
+    "telegramStatus": "SENT",
+    "telegramSentAt": "2026-08-17T22:03:32.528Z"
+  },
+  {
+    "id": "rec-1787000745616",
+    "receiptNumber": "#SS624755",
+    "createdAt": "2026-08-17T21:05:45.616Z",
+    "items": [
+      {
+        "id": "prod-gen-1787000742787",
+        "barcode": "19771236",
+        "name": "Product #771236",
+        "variant": "Auto-detected Product",
+        "price": 4.99,
+        "quantity": 1,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0,
+    "discountTotal": 0,
+    "grandTotal": 4.99,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Scanner POS",
+    "scanMode": "Instant Scan",
+    "telegramStatus": "PENDING",
+    "primaryBarcode": "19771236"
+  },
+  {
+    "id": "rec-1787000138362",
+    "receiptNumber": "#SS790623",
+    "createdAt": "2026-08-17T20:55:38.362Z",
+    "items": [
+      {
+        "id": "prod-gen-1786998877086",
+        "barcode": "198701366577",
+        "name": "Product #366577",
+        "variant": "Auto-detected Product",
+        "price": 4.99,
+        "quantity": 1,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0,
+    "discountTotal": 0,
+    "grandTotal": 4.99,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Scanner POS",
+    "scanMode": "Instant Scan",
+    "telegramStatus": "PENDING",
+    "primaryBarcode": "198701366577"
+  },
+  {
+    "id": "rec-1787000096743",
+    "receiptNumber": "#SS935499",
+    "createdAt": "2026-08-17T20:54:56.743Z",
+    "items": [
+      {
+        "id": "prod-gen-1786999099708",
+        "barcode": "4718006456047",
+        "name": "Product #456047",
+        "variant": "Auto-detected Product",
+        "price": 4.99,
+        "quantity": 1,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0,
+    "discountTotal": 0,
+    "grandTotal": 4.99,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Scanner POS",
+    "scanMode": "Instant Scan",
+    "telegramStatus": "PENDING",
+    "primaryBarcode": "4718006456047"
+  },
+  {
+    "id": "rec-1786999991602",
+    "receiptNumber": "RCP-805118",
+    "createdAt": "2026-08-17T20:53:11.602Z",
+    "items": [
+      {
+        "id": "prod-gen-1786999099708",
+        "barcode": "4718006456047",
+        "name": "Product #456047",
+        "price": 4.99,
+        "quantity": 1,
+        "taxRate": 5,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0.24950000000000003,
+    "discountTotal": 0,
+    "grandTotal": 5.2395000000000005,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Scanner",
+    "scanMode": "Instant Scan",
+    "telegramStatus": "PENDING",
+    "primaryBarcode": "4718006456047"
+  },
+  {
+    "id": "rec-1786999172057",
+    "receiptNumber": "RCP-763453",
+    "createdAt": "2026-08-17T20:39:32.057Z",
+    "items": [
+      {
+        "id": "prod-gen-1786999099708",
+        "barcode": "4718006456047",
+        "name": "Product #456047",
+        "price": 4.99,
+        "quantity": 1,
+        "taxRate": 5,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0.24950000000000003,
+    "discountTotal": 0,
+    "grandTotal": 5.2395000000000005,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Scanner",
+    "scanMode": "Instant Barcode Scan",
+    "primaryBarcode": "4718006456047",
+    "telegramStatus": "SENT",
+    "telegramSentAt": "2026-08-17T20:39:36.021Z"
+  },
+  {
+    "id": "rec-1786999099709",
+    "receiptNumber": "RCP-928425",
+    "createdAt": "2026-08-17T20:38:19.709Z",
+    "items": [
+      {
+        "id": "prod-gen-1786999099708",
+        "barcode": "4718006456047",
+        "name": "Product #456047",
+        "price": 4.99,
+        "quantity": 1,
+        "taxRate": 5,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0.24950000000000003,
+    "discountTotal": 0,
+    "grandTotal": 5.2395000000000005,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Scanner",
+    "scanMode": "Instant Barcode Scan",
+    "telegramStatus": "PENDING",
+    "primaryBarcode": "4718006456047"
+  },
+  {
+    "id": "rec-1786998877672",
+    "receiptNumber": "RCP-908327",
+    "createdAt": "2026-08-17T20:34:37.672Z",
+    "items": [
+      {
+        "id": "prod-gen-1786998877086",
+        "barcode": "198701366577",
+        "name": "Product #366577",
+        "price": 4.99,
+        "quantity": 1,
+        "taxRate": 5,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0.24950000000000003,
+    "discountTotal": 0,
+    "grandTotal": 5.2395000000000005,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Self-Checkout #01",
+    "scanMode": "Instant Barcode Scan",
+    "primaryBarcode": "198701366577",
+    "telegramStatus": "SENT",
+    "telegramSentAt": "2026-08-17T20:34:42.518Z"
+  },
+  {
+    "id": "rec-1786998877016",
+    "receiptNumber": "RCP-369818",
+    "createdAt": "2026-08-17T20:34:37.016Z",
+    "items": [
+      {
+        "id": "prod-gen-1786998877006",
+        "barcode": "4718006456047",
+        "name": "Product #456047",
+        "price": 4.99,
+        "quantity": 1,
+        "taxRate": 5,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0.24950000000000003,
+    "discountTotal": 0,
+    "grandTotal": 5.2395000000000005,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Self-Checkout #01",
+    "scanMode": "Instant Barcode Scan",
+    "primaryBarcode": "4718006456047",
+    "telegramStatus": "SENT",
+    "telegramSentAt": "2026-08-17T20:34:42.351Z"
+  },
+  {
+    "id": "rec-1786998771174",
+    "receiptNumber": "RCP-495294",
+    "createdAt": "2026-08-17T20:32:51.174Z",
+    "items": [
+      {
+        "id": "prod-gen-1786998582667",
+        "barcode": "4718006456047",
+        "name": "Product #456047",
+        "price": 4.99,
+        "quantity": 1,
+        "taxRate": 5,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0.24950000000000003,
+    "discountTotal": 0,
+    "grandTotal": 5.2395000000000005,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Self-Checkout #01",
+    "scanMode": "Instant Barcode Scan",
+    "primaryBarcode": "4718006456047",
+    "telegramStatus": "SENT",
+    "telegramSentAt": "2026-08-17T20:33:03.653Z"
+  },
+  {
+    "id": "rec-1786998614117",
+    "receiptNumber": "RCP-542083",
+    "createdAt": "2026-08-17T20:30:14.117Z",
+    "items": [
+      {
+        "id": "prod-gen-1786998582051",
+        "barcode": "4718006456047",
+        "name": "Product #456047",
+        "price": 4.99,
+        "quantity": 1,
+        "taxRate": 5,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0.24950000000000003,
+    "discountTotal": 0,
+    "grandTotal": 5.2395000000000005,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Self-Checkout #01",
+    "scanMode": "Instant Barcode Scan",
+    "primaryBarcode": "4718006456047",
+    "telegramStatus": "SENT",
+    "telegramSentAt": "2026-08-17T20:30:17.835Z"
+  },
+  {
+    "id": "rec-1786998611656",
+    "receiptNumber": "RCP-909518",
+    "createdAt": "2026-08-17T20:30:11.656Z",
+    "items": [
+      {
+        "id": "prod-gen-1786998582051",
+        "barcode": "4718006456047",
+        "name": "Product #456047",
+        "price": 4.99,
+        "quantity": 1,
+        "taxRate": 5,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0.24950000000000003,
+    "discountTotal": 0,
+    "grandTotal": 5.2395000000000005,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Self-Checkout #01",
+    "scanMode": "Instant Barcode Scan",
+    "primaryBarcode": "4718006456047",
+    "telegramStatus": "SENT",
+    "telegramSentAt": "2026-08-17T20:30:16.159Z"
+  },
+  {
+    "id": "rec-1786998606619",
+    "receiptNumber": "RCP-312525",
+    "createdAt": "2026-08-17T20:30:06.619Z",
+    "items": [
+      {
+        "id": "prod-gen-1786998582051",
+        "barcode": "4718006456047",
+        "name": "Product #456047",
+        "price": 4.99,
+        "quantity": 1,
+        "taxRate": 5,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0.24950000000000003,
+    "discountTotal": 0,
+    "grandTotal": 5.2395000000000005,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Self-Checkout #01",
+    "scanMode": "Instant Barcode Scan",
+    "primaryBarcode": "4718006456047",
+    "telegramStatus": "SENT",
+    "telegramSentAt": "2026-08-17T20:30:18.964Z"
+  },
+  {
+    "id": "rec-1786998583130",
+    "receiptNumber": "RCP-512106",
+    "createdAt": "2026-08-17T20:29:43.130Z",
+    "items": [
+      {
+        "id": "prod-gen-1786998582667",
+        "barcode": "4718006456047",
+        "name": "Product #456047",
+        "price": 4.99,
+        "quantity": 1,
+        "taxRate": 5,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0.24950000000000003,
+    "discountTotal": 0,
+    "grandTotal": 5.2395000000000005,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Self-Checkout #01",
+    "scanMode": "Instant Barcode Scan",
+    "telegramStatus": "PENDING",
+    "primaryBarcode": "4718006456047"
+  },
+  {
+    "id": "rec-1786998582726",
+    "receiptNumber": "RCP-213792",
+    "createdAt": "2026-08-17T20:29:42.726Z",
+    "items": [
+      {
+        "id": "prod-gen-1786998582376",
+        "barcode": "198701366577",
+        "name": "Product #366577",
+        "price": 4.99,
+        "quantity": 1,
+        "taxRate": 5,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0.24950000000000003,
+    "discountTotal": 0,
+    "grandTotal": 5.2395000000000005,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Self-Checkout #01",
+    "scanMode": "Instant Barcode Scan",
+    "primaryBarcode": "198701366577",
+    "telegramStatus": "SENT",
+    "telegramSentAt": "2026-08-17T20:29:48.449Z"
+  },
+  {
+    "id": "rec-1786998582338",
+    "receiptNumber": "RCP-119111",
+    "createdAt": "2026-08-17T20:29:42.338Z",
+    "items": [
+      {
+        "id": "prod-gen-1786998582051",
+        "barcode": "4718006456047",
+        "name": "Product #456047",
+        "price": 4.99,
+        "quantity": 1,
+        "taxRate": 5,
+        "emoji": "🏷️"
+      }
+    ],
+    "subtotal": 4.99,
+    "taxTotal": 0.24950000000000003,
+    "discountTotal": 0,
+    "grandTotal": 5.2395000000000005,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Self-Checkout #01",
+    "scanMode": "Instant Barcode Scan",
+    "primaryBarcode": "4718006456047",
+    "telegramStatus": "SENT",
+    "telegramSentAt": "2026-08-17T20:29:47.886Z"
+  },
+  {
+    "id": "rec-1786998433150",
+    "receiptNumber": "RCP-605067",
+    "createdAt": "2026-08-17T20:27:13.150Z",
+    "items": [
+      {
+        "id": "prod-3",
+        "barcode": "7622210817082",
+        "name": "Cadbury Dairy Milk Chocolate",
+        "price": 2.29,
+        "quantity": 1,
+        "taxRate": 5,
+        "emoji": "🍫"
+      }
+    ],
+    "subtotal": 2.29,
+    "taxTotal": 0.1145,
+    "discountTotal": 0,
+    "grandTotal": 2.4045,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Self-Checkout #01",
+    "scanMode": "Instant Barcode Scan",
+    "telegramStatus": "PENDING",
+    "primaryBarcode": "7622210817082"
+  },
+  {
+    "id": "rec-1786998429053",
+    "receiptNumber": "RCP-894943",
+    "createdAt": "2026-08-17T20:27:09.053Z",
+    "items": [
+      {
+        "id": "prod-4",
+        "barcode": "8901725131238",
+        "name": "Nescafe Classic Instant Coffee (100g)",
+        "price": 4.89,
+        "quantity": 1,
+        "taxRate": 8,
+        "emoji": "☕"
+      }
+    ],
+    "subtotal": 4.89,
+    "taxTotal": 0.3912,
+    "discountTotal": 0,
+    "grandTotal": 5.2812,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Self-Checkout #01",
+    "scanMode": "Instant Barcode Scan",
+    "primaryBarcode": "8901725131238",
+    "telegramStatus": "SENT",
+    "telegramSentAt": "2026-08-17T20:27:21.748Z"
+  },
+  {
+    "id": "rec-1786997910133",
+    "receiptNumber": "RCP-458591",
+    "createdAt": "2026-08-17T20:18:30.133Z",
+    "items": [
+      {
+        "id": "prod-1",
+        "barcode": "8901030384782",
+        "name": "Coca-Cola Classic 500ml",
+        "price": 1.99,
+        "quantity": 1,
+        "taxRate": 5,
+        "emoji": "🥤"
+      }
+    ],
+    "subtotal": 1.99,
+    "taxTotal": 0.0995,
+    "discountTotal": 0,
+    "grandTotal": 2.0895,
+    "paymentMethod": "Instant Digital / Scanned",
+    "cashierName": "Self-Checkout #01",
+    "scanMode": "Instant Scan",
+    "primaryBarcode": "8901030384782",
+    "telegramStatus": "SENT",
+    "telegramSentAt": "2026-08-17T20:20:13.478Z"
+  },
+  {
+    "id": "rec-1786997513031",
+    "receiptNumber": "RCP-TEST101",
+    "createdAt": "2026-08-17T20:11:53.031Z",
+    "items": [
+      {
+        "name": "Coca-Cola",
+        "price": 1.99,
+        "quantity": 1,
+        "taxRate": 5
+      }
+    ],
+    "subtotal": 1.99,
+    "taxTotal": 0.1,
+    "discountTotal": 0,
+    "grandTotal": 2.09,
+    "paymentMethod": "Cashless / Instant",
+    "cashierName": "Scanner #01",
+    "scanMode": "Instant Scan",
+    "telegramStatus": "PENDING",
+    "primaryBarcode": ""
+  }
+]

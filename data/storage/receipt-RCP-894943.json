@@ -1,0 +1,26 @@
+{
+  "id": "rec-1786998429053",
+  "receiptNumber": "RCP-894943",
+  "createdAt": "2026-08-17T20:27:09.053Z",
+  "items": [
+    {
+      "id": "prod-4",
+      "barcode": "8901725131238",
+      "name": "Nescafe Classic Instant Coffee (100g)",
+      "price": 4.89,
+      "quantity": 1,
+      "taxRate": 8,
+      "emoji": "☕"
+    }
+  ],
+  "subtotal": 4.89,
+  "taxTotal": 0.3912,
+  "discountTotal": 0,
+  "grandTotal": 5.2812,
+  "paymentMethod": "Instant Digital / Scanned",
+  "cashierName": "Self-Checkout #01",
+  "scanMode": "Instant Barcode Scan",
+  "primaryBarcode": "8901725131238",
+  "telegramStatus": "SENT",
+  "telegramSentAt": "2026-08-17T20:27:21.748Z"
+}

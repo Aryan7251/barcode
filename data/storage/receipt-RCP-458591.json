@@ -1,0 +1,26 @@
+{
+  "id": "rec-1786997910133",
+  "receiptNumber": "RCP-458591",
+  "createdAt": "2026-08-17T20:18:30.133Z",
+  "items": [
+    {
+      "id": "prod-1",
+      "barcode": "8901030384782",
+      "name": "Coca-Cola Classic 500ml",
+      "price": 1.99,
+      "quantity": 1,
+      "taxRate": 5,
+      "emoji": "🥤"
+    }
+  ],
+  "subtotal": 1.99,
+  "taxTotal": 0.0995,
+  "discountTotal": 0,
+  "grandTotal": 2.0895,
+  "paymentMethod": "Instant Digital / Scanned",
+  "cashierName": "Self-Checkout #01",
+  "scanMode": "Instant Scan",
+  "primaryBarcode": "8901030384782",
+  "telegramStatus": "SENT",
+  "telegramSentAt": "2026-08-17T20:20:13.478Z"
+}

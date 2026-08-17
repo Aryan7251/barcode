@@ -1,0 +1,26 @@
+{
+  "id": "rec-1786998582726",
+  "receiptNumber": "RCP-213792",
+  "createdAt": "2026-08-17T20:29:42.726Z",
+  "items": [
+    {
+      "id": "prod-gen-1786998582376",
+      "barcode": "198701366577",
+      "name": "Product #366577",
+      "price": 4.99,
+      "quantity": 1,
+      "taxRate": 5,
+      "emoji": "🏷️"
+    }
+  ],
+  "subtotal": 4.99,
+  "taxTotal": 0.24950000000000003,
+  "discountTotal": 0,
+  "grandTotal": 5.2395000000000005,
+  "paymentMethod": "Instant Digital / Scanned",
+  "cashierName": "Self-Checkout #01",
+  "scanMode": "Instant Barcode Scan",
+  "primaryBarcode": "198701366577",
+  "telegramStatus": "SENT",
+  "telegramSentAt": "2026-08-17T20:29:48.449Z"
+}

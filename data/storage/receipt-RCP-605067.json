@@ -1,0 +1,25 @@
+{
+  "id": "rec-1786998433150",
+  "receiptNumber": "RCP-605067",
+  "createdAt": "2026-08-17T20:27:13.150Z",
+  "items": [
+    {
+      "id": "prod-3",
+      "barcode": "7622210817082",
+      "name": "Cadbury Dairy Milk Chocolate",
+      "price": 2.29,
+      "quantity": 1,
+      "taxRate": 5,
+      "emoji": "🍫"
+    }
+  ],
+  "subtotal": 2.29,
+  "taxTotal": 0.1145,
+  "discountTotal": 0,
+  "grandTotal": 2.4045,
+  "paymentMethod": "Instant Digital / Scanned",
+  "cashierName": "Self-Checkout #01",
+  "scanMode": "Instant Barcode Scan",
+  "telegramStatus": "PENDING",
+  "primaryBarcode": "7622210817082"
+}

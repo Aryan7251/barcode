@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery & File Directory - ScanBill Cloud Storage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #FAF7F5;
+      --bg-card: #FFFFFF;
+      --peach-main: #F59275;
+      --peach-dark: #E06E4E;
+      --peach-light: #FFF1EC;
+      --peach-border: #FFE2D8;
+      --text-dark: #2D2522;
+      --text-muted: #8C7E79;
+      --text-sub: #5C4F4A;
+      --danger: #EF4444;
+      --danger-light: #FEE2E2;
+      --success: #10B981;
+      --success-light: #D1FAE5;
+      --blue: #3B82F6;
+      --blue-light: #EFF6FF;
+      --shadow-sm: 0 2px 8px rgba(245, 146, 117, 0.08);
+      --shadow-md: 0 8px 24px rgba(245, 146, 117, 0.12);
+      --shadow-lg: 0 16px 36px rgba(45, 37, 34, 0.1);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-dark);
+      min-height: 100vh;
+      padding: 1.5rem 1rem 3.5rem;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    /* ==================== TOP NAVIGATION ==================== */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--peach-border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #FFB09C 0%, #F59275 100%);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      font-size: 1.5rem;
+      box-shadow: 0 4px 12px rgba(245, 146, 117, 0.3);
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    .brand-text .dir-path {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--peach-dark);
+      background: var(--peach-light);
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      display: inline-block;
+      margin-top: 0.2rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-nav-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-nav-primary {
+      background: var(--peach-main);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(245, 146, 117, 0.35);
+    }
+
+    .btn-nav-primary:hover {
+      background: var(--peach-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-nav-secondary {
+      background: #FFFFFF;
+      color: var(--text-sub);
+      border: 1px solid var(--peach-border);
+    }
+
+    .btn-nav-secondary:hover {
+      background: var(--peach-light);
+      color: var(--peach-dark);
+    }
+
+    /* ==================== STATS OVERVIEW ==================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--peach-border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--peach-main);
+    }
+
+    .stat-icon-wrapper {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .stat-info {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    .stat-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ==================== TOOLBAR & CONTROLS ==================== */
+    .toolbar-box {
+      background: var(--bg-card);
+      padding: 1.2rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--peach-border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .search-wrapper {
+      flex: 1;
+      min-width: 260px;
+      position: relative;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.7rem 1rem 0.7rem 2.75rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--peach-border);
+      border-radius: 12px;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--peach-main);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(245, 146, 117, 0.15);
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--peach-border);
+      background: var(--bg-primary);
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .pill-btn:hover {
+      background: var(--peach-light);
+      color: var(--peach-dark);
+    }
+
+    .pill-btn.active {
+      background: var(--peach-main);
+      color: #FFFFFF;
+      border-color: var(--peach-main);
+    }
+
+    .control-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      padding: 0.55rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-action-primary {
+      background: var(--peach-main);
+      color: white;
+    }
+
+    .btn-action-primary:hover {
+      background: var(--peach-dark);
+    }
+
+    .btn-action-outline {
+      background: #FFFFFF;
+      color: var(--text-dark);
+      border: 1px solid var(--peach-border);
+    }
+
+    .btn-action-outline:hover {
+      background: var(--peach-light);
+      color: var(--peach-dark);
+    }
+
+    .btn-action-danger {
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    .btn-action-danger:hover {
+      background: var(--danger);
+      color: white;
+    }
+
+    /* View Switchers */
+    .view-toggle-group {
+      display: flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--peach-border);
+      border-radius: 10px;
+      padding: 2px;
+    }
+
+    .view-btn {
+      padding: 0.4rem 0.75rem;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .view-btn.active {
+      background: var(--peach-light);
+      color: var(--peach-dark);
+    }
+
+    /* ==================== 🖼️ GALLERY PHOTO GRID ==================== */
+    .gallery-masonry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-photo-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--peach-border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .gallery-photo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--peach-main);
+    }
+
+    .gallery-image-frame {
+      width: 100%;
+      height: 280px;
+      background: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--peach-border);
+    }
+
+    .gallery-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 0.5rem;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-photo-card:hover .gallery-image-frame img {
+      transform: scale(1.03);
+    }
+
+    .gallery-hover-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(45, 37, 34, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      backdrop-filter: blur(2px);
+    }
+
+    .gallery-photo-card:hover .gallery-hover-overlay {
+      opacity: 1;
+    }
+
+    .overlay-action-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: var(--text-dark);
+      border: none;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .overlay-action-btn:hover {
+      transform: scale(1.15);
+      background: var(--peach-light);
+      color: var(--peach-dark);
+    }
+
+    .gallery-tag-top {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--peach-dark);
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      backdrop-filter: blur(4px);
+    }
+
+    .gallery-badge-ext {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(45, 37, 34, 0.85);
+      color: white;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .gallery-card-info {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .gallery-card-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gallery-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .gallery-btn-strip {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed var(--peach-border);
+    }
+
+    .strip-btn {
+      flex: 1;
+      padding: 0.45rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--peach-border);
+      background: #FFFFFF;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .strip-btn:hover {
+      background: var(--peach-light);
+      color: var(--peach-dark);
+      border-color: var(--peach-main);
+    }
+
+    .strip-btn-danger:hover {
+      background: var(--danger-light);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    /* List Table Layout */
+    .files-table-container {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--peach-border);
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+    }
+
+    .files-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .files-table th {
+      background: var(--bg-primary);
+      padding: 0.85rem 1rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--peach-border);
+    }
+
+    .files-table td {
+      padding: 0.85rem 1rem;
+      font-size: 0.85rem;
+      border-bottom: 1px solid var(--peach-border);
+      vertical-align: middle;
+    }
+
+    .files-table tr:hover td {
+      background: #FFFAF8;
+    }
+
+    /* ==================== 🌟 FULLSCREEN IMAGE LIGHTBOX ==================== */
+    .lightbox-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 12, 11, 0.94);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      z-index: 10000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      padding: 1.25rem;
+    }
+
+    .lightbox-backdrop.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: white;
+      margin-bottom: 0.75rem;
+    }
+
+    .lightbox-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .lightbox-close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .lightbox-close-btn:hover {
+      background: var(--peach-main);
+      transform: scale(1.1);
+    }
+
+    .lightbox-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lightbox-stage img {
+      max-width: 90vw;
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      background: #FFFFFF;
+      transition: transform 0.2s ease;
+    }
+
+    .lightbox-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      z-index: 10;
+    }
+
+    .lightbox-nav-btn:hover {
+      background: var(--peach-main);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .lightbox-prev { left: 1rem; }
+    .lightbox-next { right: 1rem; }
+
+    .lightbox-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(30, 24, 22, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.85rem 1.5rem;
+      border-radius: 16px;
+      margin-top: 0.75rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .lightbox-meta-info {
+      color: #E6DFDC;
+      font-size: 0.85rem;
+    }
+
+    .lightbox-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-lightbox {
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-lightbox-primary {
+      background: var(--peach-main);
+      color: white;
+    }
+
+    .btn-lightbox-primary:hover {
+      background: var(--peach-dark);
+    }
+
+    .btn-lightbox-secondary {
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-lightbox-secondary:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Modal upload & general */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(45, 37, 34, 0.6);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      transform: scale(0.95);
+      transition: transform 0.25s ease;
+    }
+
+    .modal-backdrop.show .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--peach-border);
+    }
+
+    .modal-header h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .upload-dropzone {
+      border: 2px dashed var(--peach-main);
+      background: var(--peach-light);
+      border-radius: var(--radius-md);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-bottom: 1rem;
+    }
+
+    .upload-dropzone:hover {
+      background: #FFE8DF;
+      border-color: var(--peach-dark);
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #2D2522;
+      color: white;
+      padding: 0.85rem 1.25rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      z-index: 10000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .toast-box.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 1rem 0.75rem 2rem; }
+      .top-nav { flex-direction: column; align-items: flex-start; }
+      .nav-actions { width: 100%; justify-content: space-between; }
+      .gallery-masonry-grid { grid-template-columns: 1fr; }
+      .lightbox-footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- ==================== TOP NAVIGATION ==================== -->
+    <header class="top-nav">
+      <div class="nav-brand">
+        <div class="brand-icon">🖼️</div>
+        <div class="brand-text">
+          <h1>ScanBill Cloud Gallery</h1>
+          <span class="dir-path" id="dir-path-display">~/storage/receipts/ & photos</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <a href="/" class="btn-nav-action btn-nav-secondary" title="Return to Scanner POS">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span>Scanner POS</span>
+        </a>
+        <button class="btn-nav-action btn-nav-primary" onclick="openUploadModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Upload Image</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== STATS OVERVIEW ==================== -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon-wrapper" style="background: #FFF1EC; color: #E06E4E;">🖼️</div>
+        <div class="stat-info">
+          <div class="stat-label">Gallery Images</div>
+          <div class="stat-value" id="stat-total-images">0</div>
+          <div class="stat-sub" id="stat-image-breakdown">0 Receipts • 0 Photos</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon-wrapper" style="background: #EFF6FF; color: #3B82F6;">💾</div>
+        <div class="stat-info">
+          <div class="stat-label">Storage Used</div>
+          <div class="stat-value" id="stat-storage-size">0 KB</div>
+          <div class="stat-sub">Local Cloud Directory</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon-wrapper" style="background: #D1FAE5; color: #10B981;">🤖</div>
+        <div class="stat-info">
+          <div class="stat-label">Telegram Sync</div>
+          <div class="stat-value" style="font-size: 1.15rem; color: #10B981;">Connected</div>
+          <div class="stat-sub">Instant Access Dispatch</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon-wrapper" style="background: #FEF3C7; color: #D97706;">🌐</div>
+        <div class="stat-info">
+          <div class="stat-label">Public Gallery</div>
+          <div class="stat-value" style="font-size: 0.95rem; font-family: 'JetBrains Mono', monospace;" id="stat-public-url">HTTPS Active</div>
+          <div class="stat-sub" style="cursor: pointer; color: #E06E4E; font-weight: 700;" onclick="copyDirectoryLink()">📋 Copy Direct Link</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOOLBAR & CONTROLS ==================== -->
+    <section class="toolbar-box">
+      <div class="toolbar-row">
+        <!-- Search -->
+        <div class="search-wrapper">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="search-input" class="search-input" placeholder="Search gallery images, receipt #, barcode, date..." oninput="handleSearch(this.value)">
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="filter-pills">
+          <button class="pill-btn active" data-filter="all-images" onclick="setFilter('all-images')">🖼️ All Images (<span id="filter-count-images">0</span>)</button>
+          <button class="pill-btn" data-filter="receipts" onclick="setFilter('receipts')">🧾 Receipts (<span id="filter-count-receipts">0</span>)</button>
+          <button class="pill-btn" data-filter="captures" onclick="setFilter('captures')">📸 Camera Photos (<span id="filter-count-captures">0</span>)</button>
+          <button class="pill-btn" data-filter="all-files" onclick="setFilter('all-files')">📁 All Files (<span id="filter-count-all">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="toolbar-row" style="border-top: 1px dashed var(--peach-border); padding-top: 0.85rem;">
+        <div class="files-count-text" style="font-weight: 700; font-size: 0.95rem;">
+          Showing <span id="displayed-count">0</span> gallery items
+        </div>
+
+        <div class="control-actions">
+          <button class="btn-action btn-action-outline" onclick="loadDirectoryFiles()" title="Refresh gallery">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            <span>Refresh</span>
+          </button>
+          <button class="btn-action btn-action-outline" onclick="exportAllFiles()" title="Export all gallery items">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Export All</span>
+          </button>
+          <button class="btn-action btn-action-danger" onclick="confirmClearDirectory()" title="Clear directory">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            <span>Clear</span>
+          </button>
+
+          <!-- View Switchers -->
+          <div class="view-toggle-group">
+            <button class="view-btn active" id="btn-view-gallery" onclick="setViewMode('gallery')" title="Photo Gallery View">
+              <span>🖼️ Gallery</span>
+            </button>
+            <button class="view-btn" id="btn-view-table" onclick="setViewMode('table')" title="List Table View">
+              <span>📋 List</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 🖼️ GALLERY & FILE DISPLAY ==================== -->
+    <main id="gallery-display-area">
+      
+      <!-- 1. Photo Masonry Gallery Grid -->
+      <div class="gallery-masonry-grid" id="gallery-grid-container"></div>
+
+      <!-- 2. Table List View -->
+      <div class="files-table-container" id="files-list-container" style="display: none;">
+        <table class="files-table">
+          <thead>
+            <tr>
+              <th>Preview & Name</th>
+              <th>Type</th>
+              <th>Size</th>
+              <th>Date Modified</th>
+              <th>Receipt Details</th>
+              <th style="text-align: right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="files-table-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- 3. Empty State -->
+      <div class="empty-directory-box" id="empty-state-box" style="display: none; text-align: center; padding: 4rem 1.5rem; background: var(--bg-card); border-radius: var(--radius-md); border: 1px dashed var(--peach-border);">
+        <div style="font-size: 3.5rem; margin-bottom: 0.75rem;">🖼️</div>
+        <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--text-dark); margin-bottom: 0.4rem;">Gallery is Empty</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted); max-width: 360px; margin: 0 auto 1.25rem;">No images or receipts found. Scan products or upload photos to build your image gallery.</p>
+        <button class="btn-action btn-action-primary" onclick="openUploadModal()">Upload Images Now</button>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- ==================== 🌟 FULLSCREEN IMAGE LIGHTBOX ==================== -->
+  <div class="lightbox-backdrop" id="image-lightbox" onclick="handleLightboxBackdropClick(event)">
+    <div class="lightbox-topbar">
+      <div class="lightbox-title">
+        <span id="lb-badge-icon">🖼️</span>
+        <span id="lb-filename">Receipt Image Preview</span>
+      </div>
+      <button class="lightbox-close-btn" onclick="closeLightbox()">&times;</button>
+    </div>
+
+    <div class="lightbox-stage">
+      <button class="lightbox-nav-btn lightbox-prev" onclick="navigateLightbox(-1)" title="Previous Image">&#10094;</button>
+      <img id="lb-main-image" src="" alt="Enlarged Receipt / Photo">
+      <button class="lightbox-nav-btn lightbox-next" onclick="navigateLightbox(1)" title="Next Image">&#10095;</button>
+    </div>
+
+    <div class="lightbox-footer">
+      <div class="lightbox-meta-info" id="lb-meta-text">
+        Loading metadata...
+      </div>
+      <div class="lightbox-actions">
+        <a id="lb-download-btn" class="btn-lightbox btn-lightbox-primary" href="" download="">
+          📥 Download Image
+        </a>
+        <button class="btn-lightbox btn-lightbox-secondary" id="lb-telegram-btn" onclick="sendActiveLightboxToTelegram()">
+          ✈️ Send to Telegram
+        </button>
+        <button class="btn-lightbox btn-lightbox-secondary" onclick="copyActiveLightboxLink()">
+          📋 Copy Link
+        </button>
+        <button class="btn-lightbox btn-lightbox-secondary" style="background: rgba(239, 68, 68, 0.2); color: #FCA5A5; border-color: rgba(239, 68, 68, 0.4);" onclick="deleteActiveLightboxImage()">
+          🗑️ Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: UPLOAD FILE ==================== -->
+  <div class="modal-backdrop" id="modal-upload">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📤 Upload Image to Gallery</h3>
+        <button class="modal-close-btn" onclick="closeModal('modal-upload')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="upload-dropzone" onclick="document.getElementById('file-upload-input').click()">
+          <div style="font-size: 2.8rem; margin-bottom: 0.5rem;">🖼️</div>
+          <strong style="display: block; font-size: 1rem; color: var(--text-dark); margin-bottom: 0.25rem;">Click to select photo or drag & drop</strong>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Supports PNG, JPG, JPEG, SVG, WebP images</span>
+        </div>
+        <input type="file" id="file-upload-input" accept="image/*" style="display: none;" onchange="handleFileUploadSelected(this)">
+        <div id="upload-file-status" style="font-size: 0.85rem; color: var(--peach-dark); font-weight: 700; text-align: center;"></div>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem;">
+        <button class="btn-action btn-action-outline" onclick="closeModal('modal-upload')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Element -->
+  <div class="toast-box" id="toast-element"></div>
+
+  <!-- Application Logic -->
+  <script>
+    let allFiles = [];
+    let currentFilter = 'all-images';
+    let currentSearch = '';
+    let currentView = 'gallery';
+    let currentLightboxIndex = 0;
+    let galleryImagesList = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadDirectoryFiles();
+      loadNetworkStatus();
+
+      // Keyboard navigation for lightbox
+      document.addEventListener('keydown', (e) => {
+        const lb = document.getElementById('image-lightbox');
+        if (lb && lb.classList.contains('show')) {
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') navigateLightbox(-1);
+          if (e.key === 'ArrowRight') navigateLightbox(1);
+        }
+      });
+    });
+
+    async function loadDirectoryFiles() {
+      try {
+        const res = await fetch('/api/storage/files');
+        const data = await res.json();
+        if (data.success) {
+          allFiles = data.files || [];
+          updateStats(data);
+          renderGallery();
+        }
+      } catch (err) {
+        showToast('Error loading gallery images', 'error');
+      }
+    }
+
+    async function loadNetworkStatus() {
+      try {
+        const res = await fetch('/api/network-info');
+        const data = await res.json();
+        const pubElem = document.getElementById('stat-public-url');
+        if (pubElem && data.tunnelUrl) {
+          pubElem.textContent = 'Cloudflare Live';
+        }
+      } catch (e) {}
+    }
+
+    function updateStats(data) {
+      const imageFiles = allFiles.filter(f => f.isImage);
+      const receiptImages = imageFiles.filter(f => f.filename.startsWith('receipt-') || f.receiptNumber);
+      const captureImages = imageFiles.filter(f => f.filename.startsWith('capture-'));
+      const totalCount = allFiles.length;
+
+      document.getElementById('stat-total-images').textContent = imageFiles.length;
+      document.getElementById('stat-image-breakdown').textContent = `${receiptImages.length} Receipts • ${captureImages.length} Captures`;
+      document.getElementById('stat-storage-size').textContent = data.formattedTotalSize || calculateTotalSize(allFiles);
+
+      document.getElementById('filter-count-images').textContent = imageFiles.length;
+      document.getElementById('filter-count-receipts').textContent = receiptImages.length;
+      document.getElementById('filter-count-captures').textContent = captureImages.length;
+      document.getElementById('filter-count-all').textContent = totalCount;
+    }
+
+    function calculateTotalSize(files) {
+      const bytes = files.reduce((sum, f) => sum + (f.sizeBytes || 0), 0);
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
+      });
+      renderGallery();
+    }
+
+    function handleSearch(query) {
+      currentSearch = query.trim().toLowerCase();
+      renderGallery();
+    }
+
+    function setViewMode(mode) {
+      currentView = mode;
+      document.getElementById('btn-view-gallery').classList.toggle('active', mode === 'gallery');
+      document.getElementById('btn-view-table').classList.toggle('active', mode === 'table');
+      document.getElementById('gallery-grid-container').style.display = mode === 'gallery' ? 'grid' : 'none';
+      document.getElementById('files-list-container').style.display = mode === 'table' ? 'block' : 'none';
+    }
+
+    function getFilteredFiles() {
+      return allFiles.filter(file => {
+        // Filter by category
+        if (currentFilter === 'all-images' && !file.isImage) return false;
+        if (currentFilter === 'receipts' && (!file.isImage || (!file.filename.startsWith('receipt-') && !file.receiptNumber))) return false;
+        if (currentFilter === 'captures' && (!file.isImage || !file.filename.startsWith('capture-'))) return false;
+
+        // Search query
+        if (currentSearch) {
+          const matchName = file.filename.toLowerCase().includes(currentSearch);
+          const matchReceipt = file.receiptNumber && file.receiptNumber.toLowerCase().includes(currentSearch);
+          const matchBarcode = file.barcode && file.barcode.toLowerCase().includes(currentSearch);
+          const matchMeta = file.metadata && JSON.stringify(file.metadata).toLowerCase().includes(currentSearch);
+          if (!matchName && !matchReceipt && !matchBarcode && !matchMeta) return false;
+        }
+
+        return true;
+      });
+    }
+
+    function renderGallery() {
+      const files = getFilteredFiles();
+      const grid = document.getElementById('gallery-grid-container');
+      const tbody = document.getElementById('files-table-tbody');
+      const emptyBox = document.getElementById('empty-state-box');
+      document.getElementById('displayed-count').textContent = files.length;
+
+      // Extract image files for the Lightbox playlist
+      galleryImagesList = files.filter(f => f.isImage);
+
+      if (files.length === 0) {
+        grid.innerHTML = '';
+        tbody.innerHTML = '';
+        emptyBox.style.display = 'block';
+        return;
+      }
+
+      emptyBox.style.display = 'none';
+
+      // 1. Render Gallery Photo Grid
+      grid.innerHTML = files.map((file, idx) => {
+        const isReceipt = file.filename.startsWith('receipt-') || file.receiptNumber;
+        const isCapture = file.filename.startsWith('capture-');
+        const tagLabel = isReceipt 
+          ? `🧾 #${file.receiptNumber || 'RECEIPT'}` 
+          : (isCapture ? `📸 Camera Photo` : `🖼️ Image`);
+
+        const dateStr = new Date(file.modifiedAt || file.createdAt).toLocaleDateString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+        const imageSrc = file.isImage 
+          ? file.previewUrl 
+          : 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="40">📄</text></svg>';
+
+        const imageIndex = galleryImagesList.findIndex(g => g.filename === file.filename);
+
+        return `
+          <div class="gallery-photo-card">
+            <div class="gallery-image-frame" onclick="${file.isImage ? `openLightboxByIndex(${imageIndex})` : ''}">
+              <img src="${imageSrc}" alt="${file.filename}" loading="lazy">
+              
+              <span class="gallery-tag-top">${tagLabel}</span>
+              <span class="gallery-badge-ext">.${file.extension}</span>
+
+              ${file.isImage ? `
+                <div class="gallery-hover-overlay">
+                  <button class="overlay-action-btn" title="View Fullscreen" onclick="event.stopPropagation(); openLightboxByIndex(${imageIndex})">🔍</button>
+                  <a class="overlay-action-btn" title="Download Image" href="${file.downloadUrl}" download="${file.filename}" onclick="event.stopPropagation()">📥</a>
+                  <button class="overlay-action-btn" title="Send to Telegram" onclick="event.stopPropagation(); sendFileToTelegram('${file.filename}')">✈️</button>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="gallery-card-info">
+              <div class="gallery-card-title" title="${file.filename}">${file.filename}</div>
+              <div class="gallery-card-meta">
+                <span>💾 ${file.formattedSize}</span>
+                <span>📅 ${dateStr}</span>
+              </div>
+              ${file.grandTotal ? `
+                <div style="background: var(--peach-light); color: var(--peach-dark); padding: 0.35rem 0.6rem; border-radius: 8px; font-weight: 800; font-size: 0.82rem; display: flex; justify-content: space-between;">
+                  <span>Grand Total:</span>
+                  <span>₹${parseFloat(file.grandTotal).toFixed(2)}</span>
+                </div>
+              ` : ''}
+              
+              <div class="gallery-btn-strip">
+                ${file.isImage ? `<button class="strip-btn" onclick="openLightboxByIndex(${imageIndex})">👁️ View</button>` : ''}
+                <a class="strip-btn" href="${file.downloadUrl}" download="${file.filename}">📥 Save</a>
+                <button class="strip-btn" onclick="sendFileToTelegram('${file.filename}')" title="Send to Telegram">✈️</button>
+                <button class="strip-btn strip-btn-danger" onclick="deleteFile('${file.filename}')" title="Delete file">🗑️</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 2. Render Table View
+      tbody.innerHTML = files.map(file => {
+        const dateStr = new Date(file.modifiedAt || file.createdAt).toLocaleString();
+        const imageIndex = galleryImagesList.findIndex(g => g.filename === file.filename);
+
+        return `
+          <tr>
+            <td>
+              <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <div style="width: 44px; height: 44px; border-radius: 8px; overflow: hidden; background: #FFF1EC; border: 1px solid var(--peach-border); display: flex; align-items: center; justify-content: center;">
+                  ${file.isImage ? `<img src="${file.previewUrl}" style="width: 100%; height: 100%; object-fit: contain;">` : '📄'}
+                </div>
+                <div>
+                  <strong style="color: var(--text-dark); cursor: pointer;" onclick="${file.isImage ? `openLightboxByIndex(${imageIndex})` : ''}">${file.filename}</strong>
+                  <div style="font-size: 0.72rem; color: var(--text-muted);">${file.isImage ? 'Visual Photo Asset' : 'Data Record'}</div>
+                </div>
+              </div>
+            </td>
+            <td><span class="gallery-badge-ext" style="position: static;">.${file.extension}</span></td>
+            <td style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;">${file.formattedSize}</td>
+            <td style="color: var(--text-muted); font-size: 0.8rem;">${dateStr}</td>
+            <td>
+              ${file.receiptNumber ? `<span style="font-weight: 700; color: var(--peach-dark);">#${file.receiptNumber}</span> ${file.grandTotal ? '(₹' + parseFloat(file.grandTotal).toFixed(2) + ')' : ''}` : '-'}
+            </td>
+            <td style="text-align: right;">
+              <div style="display: inline-flex; gap: 0.35rem;">
+                ${file.isImage ? `<button class="strip-btn" style="padding: 0.3rem 0.6rem;" onclick="openLightboxByIndex(${imageIndex})">👁️</button>` : ''}
+                <a class="strip-btn" style="padding: 0.3rem 0.6rem;" href="${file.downloadUrl}" download="${file.filename}">📥</a>
+                <button class="strip-btn" style="padding: 0.3rem 0.6rem;" onclick="sendFileToTelegram('${file.filename}')">✈️</button>
+                <button class="strip-btn strip-btn-danger" style="padding: 0.3rem 0.6rem;" onclick="deleteFile('${file.filename}')">🗑️</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ==================== LIGHTBOX LOGIC ==================== //
+    function openLightboxByIndex(index) {
+      if (!galleryImagesList || galleryImagesList.length === 0) return;
+      if (index < 0) index = galleryImagesList.length - 1;
+      if (index >= galleryImagesList.length) index = 0;
+
+      currentLightboxIndex = index;
+      const file = galleryImagesList[index];
+
+      document.getElementById('lb-filename').textContent = file.filename;
+      document.getElementById('lb-main-image').src = file.previewUrl;
+      document.getElementById('lb-download-btn').href = file.downloadUrl;
+      document.getElementById('lb-download-btn').setAttribute('download', file.filename);
+
+      const isReceipt = file.filename.startsWith('receipt-') || file.receiptNumber;
+      const dateStr = new Date(file.modifiedAt || file.createdAt).toLocaleString();
+      const metaText = `Image ${index + 1} of ${galleryImagesList.length} • Size: ${file.formattedSize} • Date: ${dateStr} ${file.grandTotal ? `• Total: ₹${parseFloat(file.grandTotal).toFixed(2)}` : ''}`;
+      document.getElementById('lb-meta-text').textContent = metaText;
+
+      document.getElementById('image-lightbox').classList.add('show');
+    }
+
+    function closeLightbox() {
+      document.getElementById('image-lightbox').classList.remove('show');
+    }
+
+    function navigateLightbox(dir) {
+      openLightboxByIndex(currentLightboxIndex + dir);
+    }
+
+    function handleLightboxBackdropClick(e) {
+      if (e.target.id === 'image-lightbox' || e.target.classList.contains('lightbox-stage')) {
+        closeLightbox();
+      }
+    }
+
+    function sendActiveLightboxToTelegram() {
+      const file = galleryImagesList[currentLightboxIndex];
+      if (file) sendFileToTelegram(file.filename);
+    }
+
+    function copyActiveLightboxLink() {
+      const file = galleryImagesList[currentLightboxIndex];
+      if (!file) return;
+      const fullUrl = window.location.origin + file.previewUrl;
+      navigator.clipboard.writeText(fullUrl).then(() => {
+        showToast('📋 Image link copied!', 'success');
+      }).catch(() => {
+        showToast('Direct URL: ' + fullUrl, 'info');
+      });
+    }
+
+    function deleteActiveLightboxImage() {
+      const file = galleryImagesList[currentLightboxIndex];
+      if (!file) return;
+      deleteFile(file.filename);
+      closeLightbox();
+    }
+
+    // ==================== ACTIONS ==================== //
+    async function deleteFile(filename) {
+      if (!confirm(`Delete "${filename}" from the gallery?`)) return;
+
+      try {
+        const res = await fetch(`/api/storage/files/${encodeURIComponent(filename)}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (data.success) {
+          showToast(`File "${filename}" deleted!`, 'success');
+          loadDirectoryFiles();
+        } else {
+          showToast(data.error || 'Failed to delete file', 'error');
+        }
+      } catch (err) {
+        showToast('Error deleting file', 'error');
+      }
+    }
+
+    async function sendFileToTelegram(filename) {
+      showToast(`✈️ Dispatching "${filename}" to Telegram...`, 'info');
+      try {
+        const res = await fetch('/api/storage/send-file-telegram', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ filename })
+        });
+        const data = await res.json();
+        if (data.success) {
+          showToast('✅ Dispatched to Telegram successfully!', 'success');
+        } else {
+          showToast(data.error || 'Telegram dispatch failed', 'error');
+        }
+      } catch (err) {
+        showToast('Failed to dispatch file to Telegram', 'error');
+      }
+    }
+
+    async function confirmClearDirectory() {
+      if (!confirm('⚠️ Are you sure you want to clear ALL images in the gallery?')) return;
+
+      try {
+        const res = await fetch('/api/storage/clear', { method: 'POST' });
+        const data = await res.json();
+        if (data.success) {
+          showToast('Gallery cleared', 'success');
+          loadDirectoryFiles();
+        }
+      } catch (e) {
+        showToast('Failed to clear gallery', 'error');
+      }
+    }
+
+    function exportAllFiles() {
+      window.location.href = '/api/storage/export-all';
+    }
+
+    function copyDirectoryLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        showToast('📋 Public gallery link copied!', 'success');
+      }).catch(() => {
+        showToast('Direct link: ' + window.location.href, 'info');
+      });
+    }
+
+    // Modal Helpers
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.add('show');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.remove('show');
+    }
+
+    function openUploadModal() {
+      document.getElementById('upload-file-status').textContent = '';
+      openModal('modal-upload');
+    }
+
+    async function handleFileUploadSelected(input) {
+      if (!input.files || !input.files[0]) return;
+      const file = input.files[0];
+      const status = document.getElementById('upload-file-status');
+      status.textContent = `Uploading ${file.name}...`;
+
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const base64 = e.target.result;
+          const res = await fetch('/api/storage/upload', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              filename: file.name,
+              fileData: base64
+            })
+          });
+          const data = await res.json();
+          if (data.success) {
+            showToast(`Uploaded "${file.name}" to gallery!`, 'success');
+            closeModal('modal-upload');
+            loadDirectoryFiles();
+          } else {
+            status.textContent = `Error: ${data.error || 'Upload failed'}`;
+          }
+        } catch (err) {
+          status.textContent = 'Upload failed. Try again.';
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function showToast(message, type = 'info') {
+      const toast = document.getElementById('toast-element');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.className = `toast-box show ${type}`;
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "telegram": {
+    "botToken": "7883143881:AAFsYQ0YIxH-FoPv7u8Uf6zPm0xjqs03g48",
+    "chatId": "7758398544",
+    "sendReceiptImage": true,
+    "sendReceiptText": true
+  },
+  "store": {
+    "name": "SHOPPING SMART",
+    "currencySymbol": "₹",
+    "tagline": "Instant Digital Receipt",
+    "cashierName": "Scanner POS"
+  },
+  "server": {
+    "port": 3000,
+    "httpsPort": 3443
+  }
+}

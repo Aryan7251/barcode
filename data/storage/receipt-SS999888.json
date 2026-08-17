@@ -1,0 +1,14 @@
+{
+  "id": "rec-test-storage",
+  "receiptNumber": "#SS999888",
+  "grandTotal": 50,
+  "items": [
+    {
+      "name": "Paper Boat Peach Ice Tea",
+      "price": 50,
+      "quantity": 1
+    }
+  ],
+  "storageSavedAt": "2026-08-17T22:52:11.936Z",
+  "storageAccessGranted": true
+}

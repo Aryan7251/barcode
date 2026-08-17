@@ -1,0 +1,25 @@
+{
+  "id": "rec-1787004885201",
+  "receiptNumber": "#SS498879",
+  "createdAt": "2026-08-17T22:14:45.201Z",
+  "items": [
+    {
+      "id": "prod-gen-1786998877086",
+      "barcode": "198701366577",
+      "name": "Product #366577",
+      "variant": "Auto-detected Product",
+      "price": 4.99,
+      "quantity": 1,
+      "emoji": "🏷️"
+    }
+  ],
+  "subtotal": 4.99,
+  "taxTotal": 0,
+  "discountTotal": 0,
+  "grandTotal": 4.99,
+  "paymentMethod": "Instant Digital / Scanned",
+  "cashierName": "Scanner POS",
+  "scanMode": "Instant Scan",
+  "telegramStatus": "PENDING",
+  "primaryBarcode": "198701366577"
+}

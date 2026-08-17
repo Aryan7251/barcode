@@ -1,0 +1,25 @@
+{
+  "id": "rec-1786999991602",
+  "receiptNumber": "RCP-805118",
+  "createdAt": "2026-08-17T20:53:11.602Z",
+  "items": [
+    {
+      "id": "prod-gen-1786999099708",
+      "barcode": "4718006456047",
+      "name": "Product #456047",
+      "price": 4.99,
+      "quantity": 1,
+      "taxRate": 5,
+      "emoji": "🏷️"
+    }
+  ],
+  "subtotal": 4.99,
+  "taxTotal": 0.24950000000000003,
+  "discountTotal": 0,
+  "grandTotal": 5.2395000000000005,
+  "paymentMethod": "Instant Digital / Scanned",
+  "cashierName": "Scanner",
+  "scanMode": "Instant Scan",
+  "telegramStatus": "PENDING",
+  "primaryBarcode": "4718006456047"
+}

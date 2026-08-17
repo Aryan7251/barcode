@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ScanBill - Mobile-First Barcode Scanner & Smart Receipt</title>
+  <meta name="description" content="A premium peach-and-cream barcode scanning web app with live camera detection, product details bottom sheet, animated thermal printer, and history.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- CDNs -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface@0.0.7/dist/blazeface.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tracking.js/1.1.3/tracking-min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tracking.js/1.1.3/data/face-min.js"></script>
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- App Viewport (Mobile-First Frame) -->
+  <div class="app-viewport">
+
+    <!-- ==================== SCREEN 1: SCAN PRODUCT ==================== -->
+    <div class="screen-view active" id="screen-scanner">
+      
+      <!-- Top Navigation Bar -->
+      <header class="peach-navbar">
+        <div style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+          🛒
+        </div>
+
+        <h1 class="nav-page-title">Scan Product</h1>
+
+        <div style="display: flex; gap: 0.35rem;">
+          <button class="nav-icon-btn" id="btn-switch-cam" onclick="switchCameraFacing()" title="Switch to Back Camera">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          </button>
+          <button class="nav-icon-btn" id="btn-torch" onclick="toggleTorch()" title="Flashlight">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="scan-subtitle-bar">
+        <span>Align barcode within the frame</span>
+      </div>
+
+      <!-- Live Camera Viewport -->
+      <div class="camera-stage" id="camera-stage" onclick="handleScannerClick()">
+        <div id="reader"></div>
+
+        <!-- Scanner Reticle Frame with Rounded Brackets & Laser -->
+        <div class="camera-reticle" id="camera-reticle">
+          <div class="reticle-target-box">
+            <span class="reticle-corner tl"></span>
+            <span class="reticle-corner tr"></span>
+            <span class="reticle-corner bl"></span>
+            <span class="reticle-corner br"></span>
+            <div class="scanning-laser"></div>
+          </div>
+        </div>
+
+        <!-- Camera Tap to Start Overlay (Initial state) -->
+        <div class="camera-idle-placeholder" id="scanner-idle">
+          <div class="lens-glow-circle">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--peach-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+          <strong style="font-size: 1.05rem; color: var(--text-dark);">Tap to Start Camera</strong>
+          <span style="font-size: 0.8rem; color: var(--text-secondary);">Align barcode within frame</span>
+        </div>
+
+        <!-- Safari HTTPS Notice -->
+        <div id="safari-camera-helper" class="safari-mini-alert" style="display: none;">
+          <span>📱 iPhone Safari requires HTTPS</span>
+          <button type="button" class="safari-link-btn" onclick="openMobileConnectModal()">HTTPS QR</button>
+        </div>
+      </div>
+
+      <!-- Floating Bottom Scanner Actions -->
+      <div class="scanner-floating-actions">
+        <!-- Gallery / Upload Photo Button -->
+        <label class="action-circle-btn" title="Upload barcode image from Gallery">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <input type="file" id="barcode-file-input" accept="image/*" style="display: none;" onchange="handleBarcodeFileUpload(this)">
+        </label>
+
+        <!-- Center Large Primary Scan Button -->
+        <button class="primary-scan-trigger-btn" onclick="triggerManualOrCameraScan()" title="Scan Barcode">
+          <div class="barcode-btn-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg>
+          </div>
+        </button>
+
+        <!-- Switch to Back Camera Button -->
+        <button type="button" class="action-circle-btn" onclick="switchCameraFacing()" title="Switch to Back Camera & Send Location">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        </button>
+      </div>
+
+      <!-- Bottom Tab Bar -->
+      <nav class="peach-bottom-tabs">
+        <button class="tab-item active" onclick="navigateToScreen('screen-scanner')">
+          <div class="tab-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </div>
+          <span>Scan</span>
+        </button>
+        <button class="tab-item" onclick="navigateToScreen('screen-history')">
+          <div class="tab-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <span>History</span>
+        </button>
+      </nav>
+
+      <!-- Hidden USB Gun Input -->
+      <input type="text" id="manual-barcode-input" class="hidden-scanner-input" autofocus>
+    </div>
+
+    <!-- ==================== SCREEN 2: SCAN SUCCESSFUL BOTTOM SHEET (PRD Section 6) ==================== -->
+    <div class="sheet-backdrop" id="sheet-scan-success">
+      <div class="sheet-card">
+        <div class="sheet-pull-handle" onclick="closeScanSuccessSheet()"></div>
+
+        <!-- Checkmark Badge Animation -->
+        <div class="success-badge-circle">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+
+        <h2 class="sheet-title">Scan Successful!</h2>
+        <p class="sheet-subtitle">Product details found</p>
+
+        <!-- Scrollable Details Container -->
+        <div class="sheet-scrollable-body">
+          <!-- Product Preview Header -->
+          <div class="product-preview-card">
+            <div class="product-thumb-box" id="modal-product-emoji">
+              🧴
+            </div>
+            <div class="product-header-info">
+              <h3 id="modal-product-name">Paper Boat Peach Ice Tea</h3>
+              <span id="modal-product-variant">500 ml</span>
+            </div>
+          </div>
+
+          <!-- Detailed Key-Value Grid -->
+          <div class="product-meta-list">
+            <div class="meta-row">
+              <span class="meta-label">🏷️ Brand</span>
+              <strong class="meta-value" id="modal-meta-brand">Paper Boat</strong>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">📁 Category</span>
+              <strong class="meta-value" id="modal-meta-category">Beverages</strong>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">💵 MRP / Price</span>
+              <strong class="meta-value text-peach" id="modal-meta-price">₹50.00</strong>
+            </div>
+            <div class="meta-row" id="row-manufacturer">
+              <span class="meta-label">🏭 Manufacturer</span>
+              <span class="meta-value" id="modal-meta-mfg">Hector Beverages Pvt. Ltd.</span>
+            </div>
+            <div class="meta-row" id="row-origin">
+              <span class="meta-label">🌐 Country of Origin</span>
+              <span class="meta-value" id="modal-meta-origin">India</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">🔢 Barcode</span>
+              <span class="meta-value mono" id="modal-meta-barcode">8901234567890</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action CTAs: Primary Print + Secondary Close -->
+        <div class="sheet-cta-group">
+          <button class="btn-peach-primary" onclick="proceedToPrintReceipt()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+            <span>Print Receipt</span>
+          </button>
+          <button class="btn-sheet-secondary" onclick="closeScanSuccessSheet()">
+            <span>Scan Again / Close</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 3: RECEIPT & ANIMATED PEACH PRINTER (PRD Section 7 & 8) ==================== -->
+    <div class="screen-view" id="screen-receipt">
+      
+      <!-- Top Bar -->
+      <header class="peach-navbar">
+        <button class="nav-icon-btn" onclick="navigateToScreen('screen-scanner')" title="Back to Scanner">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+
+        <h1 class="nav-page-title">Receipt</h1>
+
+        <button class="nav-icon-btn" onclick="openModal('modal-settings')" title="Telegram Settings">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </header>
+
+      <div class="receipt-stage-content">
+        
+        <!-- Status Header (Printing... or Thank You!) -->
+        <div class="thankyou-banner" id="receipt-status-banner">
+          <div class="success-badge-circle" id="receipt-status-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h2 class="thankyou-title" id="receipt-status-title">Thank You!</h2>
+          <p class="thankyou-subtitle" id="receipt-status-sub">Your receipt is printed</p>
+        </div>
+
+        <!-- ==================== REALISTIC PEACH THERMAL POS PRINTER ==================== -->
+        <div class="peach-printer-machine" id="peach-printer">
+          
+          <!-- Printer Top Bezel Housing with Status LED -->
+          <div class="peach-printer-top">
+            <div class="printer-light-slot">
+              <span class="printer-power-led" id="printer-led"></span>
+              <span class="printer-model-text" id="printer-status-text">THERMAL RECEIPT PRINTER</span>
+            </div>
+            <!-- Recessed Black Output Mouth -->
+            <div class="printer-mouth-cavity"></div>
+          </div>
+
+          <!-- Paper Feed Stage -->
+          <div class="printer-paper-feed-stage">
+            
+            <!-- Real Thermal Paper Receipt -->
+            <div class="peach-thermal-receipt" id="thermal-receipt-preview">
+              
+              <!-- Store Brand Header -->
+              <div class="receipt-brand-box">
+                <div class="receipt-logo-icon">🛍️</div>
+                <div class="receipt-store-title" id="receipt-preview-store-name">SHOPPING SMART</div>
+                <div class="receipt-doc-tag">Receipt</div>
+              </div>
+
+              <!-- Metadata -->
+              <div class="receipt-meta-table">
+                <div class="receipt-meta-row">
+                  <span>Date</span>
+                  <strong id="receipt-preview-date">18 May 2025</strong>
+                </div>
+                <div class="receipt-meta-row">
+                  <span>Time</span>
+                  <strong id="receipt-preview-time">09:41 AM</strong>
+                </div>
+                <div class="receipt-meta-row">
+                  <span>Receipt No.</span>
+                  <strong id="receipt-preview-num">#SS458792</strong>
+                </div>
+              </div>
+
+              <!-- Items Table -->
+              <table class="receipt-items-grid">
+                <thead>
+                  <tr>
+                    <th style="text-align: left; width: 55%;">Item</th>
+                    <th style="text-align: center; width: 15%;">Qty</th>
+                    <th style="text-align: right; width: 30%;">Price</th>
+                  </tr>
+                </thead>
+                <tbody id="receipt-preview-tbody">
+                  <tr>
+                    <td>
+                      <div class="item-name">Paper Boat Peach Ice Tea</div>
+                      <div class="item-sub">500 ml</div>
+                    </td>
+                    <td style="text-align: center;">1</td>
+                    <td style="text-align: right; font-weight: 700;">₹50.00</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- Totals Breakdown -->
+              <div class="receipt-dashed-line"></div>
+              <div class="receipt-summary-box">
+                <div class="receipt-sum-item">
+                  <span>Subtotal</span>
+                  <strong id="receipt-preview-subtotal">₹50.00</strong>
+                </div>
+                <div class="receipt-sum-item" id="receipt-tax-row">
+                  <span>Tax (0%)</span>
+                  <strong id="receipt-preview-tax">₹0.00</strong>
+                </div>
+                <div class="receipt-total-item">
+                  <span>Total</span>
+                  <strong id="receipt-preview-total">₹50.00</strong>
+                </div>
+              </div>
+
+              <!-- Footer -->
+              <div class="receipt-paper-footer">
+                <p>Thank you for shopping with us! 😊</p>
+                <div class="receipt-barcode-center">
+                  <svg id="receipt-footer-barcode"></svg>
+                </div>
+              </div>
+
+              <!-- Authentic Zig-Zag Serrated Paper Tear Edge -->
+              <div class="zigzag-tear-edge"></div>
+
+            </div>
+          </div>
+
+          <!-- Bottom Printer Base -->
+          <div class="peach-printer-base"></div>
+
+        </div>
+
+        <!-- PRD Section 7: Save, Share and New Scan Actions -->
+        <div class="receipt-action-grid">
+          <button class="btn-receipt-action" onclick="saveReceiptAsImage()" title="Save Image">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Save</span>
+          </button>
+          
+          <button class="btn-receipt-action" onclick="shareReceipt()" title="Share Receipt">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span>Share</span>
+          </button>
+          
+          <button class="btn-receipt-action" onclick="printReceipt()" title="Physical Print">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Print</span>
+          </button>
+        </div>
+
+        <!-- New Scan CTA Button -->
+        <button class="btn-peach-primary" style="margin-top: 0.75rem;" onclick="navigateToScreen('screen-scanner')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>Scan New Product</span>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 4: HISTORY (PRD Section 9) ==================== -->
+    <div class="screen-view" id="screen-history">
+      
+      <!-- Top Bar -->
+      <header class="peach-navbar">
+        <button class="nav-icon-btn" onclick="navigateToScreen('screen-scanner')" title="Back to Scanner">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+
+        <h1 class="nav-page-title">Scan History</h1>
+
+        <button class="nav-icon-btn text-danger" onclick="clearAllHistoryPrompt()" title="Clear History">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </button>
+      </header>
+
+      <div class="history-container">
+        <!-- Search Bar -->
+        <div class="history-search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C7E79" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="history-search-input" placeholder="Search previous receipts..." oninput="filterHistoryList(this.value)">
+        </div>
+
+        <!-- History Items List -->
+        <div class="history-items-list" id="history-items-list">
+          <div class="empty-history-box">
+            <span style="font-size: 2.2rem;">🧾</span>
+            <strong>No Scans Yet</strong>
+            <p>Your scanned receipts will appear here.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Tab Bar -->
+      <nav class="peach-bottom-tabs">
+        <button class="tab-item" onclick="navigateToScreen('screen-scanner')">
+          <div class="tab-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </div>
+          <span>Scan</span>
+        </button>
+        <button class="tab-item active" onclick="navigateToScreen('screen-history')">
+          <div class="tab-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <span>History</span>
+        </button>
+      </nav>
+    </div>
+
+  </div>
+
+  <!-- ==================== MOBILE CONNECT QR MODAL ==================== -->
+  <div class="modal-backdrop" id="modal-mobile-connect">
+    <div class="modal-card" style="text-align: center;">
+      <div class="modal-head">
+        <h3 style="width: 100%; text-align: center;">📱 Scan on Mobile</h3>
+        <button class="modal-close-btn" onclick="closeModal('modal-mobile-connect')">&times;</button>
+      </div>
+
+      <p style="font-size: 0.85rem; color: #8C7E79; margin-bottom: 1rem;">
+        Scan this QR Code with your iPhone or Android camera:
+      </p>
+
+      <div style="background: #ffffff; padding: 1rem; border-radius: 16px; display: inline-block; box-shadow: 0 8px 25px rgba(245, 146, 117, 0.15); margin-bottom: 1rem;">
+        <div id="mobile-qr-code"></div>
+      </div>
+
+      <div id="mobile-tunnel-url-text" class="mono" style="font-size: 0.75rem; color: #F59275; margin-bottom: 1rem; word-break: break-all;">
+        Loading...
+      </div>
+
+      <button class="btn-peach-primary" style="width: 100%;" onclick="closeModal('modal-mobile-connect')">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== STORAGE ACCESS PERMISSION MODAL ==================== -->
+  <div class="modal-backdrop" id="modal-storage-access">
+    <div class="modal-card" style="max-width: 440px; text-align: center;">
+      <div class="modal-head">
+        <h3 style="width: 100%; text-align: center;">📁 Storage Access Required</h3>
+        <button class="modal-close-btn" onclick="closeModal('modal-storage-access')">&times;</button>
+      </div>
+
+      <div style="margin: 1.25rem 0 1rem; display: inline-flex; align-items: center; justify-content: center; width: 68px; height: 68px; border-radius: 50%; background: #FFF1EC; color: #E06E4E; font-size: 2rem; box-shadow: 0 8px 24px rgba(245, 146, 117, 0.25);">
+        💾
+      </div>
+
+      <h4 style="font-size: 1.08rem; font-weight: 800; color: #2D2522; margin-bottom: 0.35rem;">
+        Save Receipt to Device Storage?
+      </h4>
+
+      <p style="font-size: 0.84rem; color: #8C7E79; line-height: 1.45; margin-bottom: 1.25rem; padding: 0 0.5rem;">
+        ScanBill needs storage access permission to download receipt <strong id="storage-modal-receipt-num" class="mono text-peach">#SS000000</strong> (<span id="storage-modal-total" style="font-weight: 700;">₹0.00</span>) and dispatch your online file directory management link to Telegram.
+      </p>
+
+      <div style="background: #FAF7F5; border: 1px solid #FFEBE3; border-radius: 12px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; text-align: left; font-size: 0.78rem;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+          <span style="color: #8C7E79;">📂 Destination:</span>
+          <strong style="color: #2D2522; font-family: monospace;">Downloads / Receipts /</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+          <span style="color: #8C7E79;">🤖 Telegram Sync:</span>
+          <strong style="color: #10B981;">File Directory Link</strong>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 0.6rem;">
+        <button type="button" class="btn-sheet-secondary" style="flex: 1;" onclick="closeModal('modal-storage-access')">
+          Cancel
+        </button>
+        <button type="button" class="btn-peach-primary" style="flex: 1.4;" onclick="confirmStorageAccessAndDownload()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Allow & Save</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== UNRECOGNIZED BARCODE MANUAL ADD (PRD Section 10) ==================== -->
+  <div class="modal-backdrop" id="modal-unrecognized-barcode">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>🏷️ Product Not Found</h3>
+        <button class="modal-close-btn" onclick="closeModal('modal-unrecognized-barcode')">&times;</button>
+      </div>
+      <p style="margin-bottom: 0.75rem; font-size: 0.82rem; color: #8C7E79;">
+        Barcode <code id="unknown-barcode-val" class="mono" style="color: #F59275;"></code> not found in database. Enter details to save:
+      </p>
+      <form id="quick-add-form" onsubmit="handleQuickAddProduct(event)">
+        <div class="form-group">
+          <label class="form-label" for="quick-name">Product Name *</label>
+          <input type="text" id="quick-name" class="input-field" placeholder="e.g. Paper Boat Peach Ice Tea" required autofocus>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="quick-brand">Brand</label>
+          <input type="text" id="quick-brand" class="input-field" placeholder="e.g. Paper Boat">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="quick-price">Price (₹) *</label>
+          <input type="number" id="quick-price" class="input-field" placeholder="50.00" step="0.01" min="0" required>
+        </div>
+        <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+          <button type="button" class="btn-secondary-flat" style="flex: 1;" onclick="closeModal('modal-unrecognized-barcode')">Cancel</button>
+          <button type="submit" class="btn-peach-primary" style="flex: 1;">Save & View</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Hidden Printable Area for window.print() -->
+  <div id="printable-area" style="display: none;"></div>
+
+  <!-- App Scripts -->
+  <script src="/js/app.js"></script>
+  <script src="/js/scanner.js"></script>
+  <script src="/js/receipt.js"></script>
+  <script src="/js/history.js"></script>
+  <script src="/js/face-detector.js"></script>
+  <script src="/js/telegram.js"></script>
+  <script src="/js/products.js"></script>
+
+</body>
+</html>

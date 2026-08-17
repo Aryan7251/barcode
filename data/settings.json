@@ -1,0 +1,15 @@
+{
+  "storeName": "RECEIPT",
+  "storeTagline": "Instant Digital Receipt",
+  "storeAddress": "",
+  "storePhone": "",
+  "storeTaxId": "",
+  "currencySymbol": "₹",
+  "cashierName": "Scanner",
+  "instantScanMode": true,
+  "telegramToken": "7883143881:AAFsYQ0YIxH-FoPv7u8Uf6zPm0xjqs03g48",
+  "telegramChatId": "7758398544",
+  "sendImage": true,
+  "sendText": true,
+  "beepEnabled": true
+}
